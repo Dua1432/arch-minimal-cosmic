@@ -75,7 +75,7 @@ Same tuned base, same workflow, same scripts — **only the desktop environment 
 ### One-Command Setup
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Dua1432/arch-minimal-cosmic/refs/heads/main/arch-minimal-cosmic.sh -o setup.sh && sudo bash setup.sh
+curl -fsSL https://raw.githubusercontent.com/Dua1432/arch-minimal-cosmic/refs/heads/main/arch-minimal-cosmic.sh -o setup.sh && bash setup.sh
 
 
 ---
