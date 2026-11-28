@@ -1,70 +1,108 @@
-# Jani's Arch Linux — COSMIC Edition
+# 🌌 Jani's Arch Linux — COSMIC Edition
 
-Minimal, fast, cool-and-quiet **Arch Linux + COSMIC** setup.
-Same tuned base as the KDE edition — **only the desktop is swapped to COSMIC.**
-No KDE Plasma, no SDDM, no Breeze. Everything else (Chrome, TTS audio fix,
-auto-cpufreq thermals, DNS, swap, terminals, OpenCode) is identical.
+> **Minimal. Fast. Cool-and-quiet.** A fully reproducible Arch Linux + COSMIC desktop setup, built for daily creative work (video editing, TTS, YouTube) on modest hardware.
 
-## Philosophy
-- **Only what I use.** No bloat, no leftover packages.
-- **Cool & quiet:** auto-cpufreq (powersave + turbo never) keeps the i7 cold.
-- **Fast:** COSMIC (Rust, Wayland) + zen-friendly base + hardware video encode.
-- **Reproducible:** one script rebuilds the whole machine on any laptop.
+---
 
-## Hardware target
-- Intel Core i7-8665U (8 threads), Intel UHD 620 (Gen9)
-- 16 GB RAM + 16 GB swapfile, NVMe SSD
-- Dell laptop (dell-pc platform profile)
+## ✨ Overview
 
-## What's inside
+This is the **COSMIC-flavoured sibling** of the [KDE edition](https://github.com/Dua1432/arch-minimal-setup).  
+Same tuned base, same workflow, same scripts — **only the desktop environment is swapped to COSMIC.**
+
+- ❌ No KDE Plasma
+- ❌ No SDDM
+- ❌ No Breeze
+- ✅ Pure COSMIC (Rust + Wayland)
+- ✅ Everything else identical (Chrome, TTS audio fix, auto-cpufreq thermals, DNS, swap, terminals, OpenCode)
+
+---
+
+## 🎯 Philosophy
+
+| Principle | Meaning |
+|-----------|---------|
+| **Only what I use** | No bloat, no leftover packages, no "just in case" installs |
+| **Cool & quiet** | `auto-cpufreq` (powersave + turbo never) keeps the i7 cold and fan silent |
+| **Fast** | COSMIC (Rust, Wayland) + zen kernel + hardware video encode |
+| **Reproducible** | One script rebuilds the whole machine on any laptop |
+
+---
+
+## 💻 Hardware Target
+
+- **CPU:** Intel Core i7-8665U (8 threads)
+- **GPU:** Intel UHD Graphics 620 (Gen9 / Whiskey Lake GT2)
+- **RAM:** 16 GB + 16 GB swapfile
+- **Storage:** NVMe SSD
+- **Platform:** Dell laptop (`dell-pc` platform profile)
+
+---
+
+## 🧰 What's Inside
+
 | Area | Choice |
-|---|---|
-| Desktop | COSMIC (cosmic group) + cosmic-greeter |
-| Portal | xdg-desktop-portal-cosmic |
-| Files / Edit / Term | cosmic-files / cosmic-edit / cosmic-term |
-| Terminal (alt) | Alacritty + Kitty (Shift+C/V, 160x45, font 12) |
-| Browser | Google Chrome (AUR) + Gemini flags + system titlebar |
-| Screenshot | cosmic-screenshot |
-| System monitor | btop (TUI) + gnome-system-monitor (GUI) |
-| Archive | file-roller |
-| Image viewer | gThumb |
-| GTK theme/icons | nwg-look + dark + Papirus (Adwaita fallback) |
-| Secrets / polkit | gnome-keyring + libsecret + polkit-gnome |
-| Audio | PipeWire + ALSA 100% + Auto-Mute OFF (permanent) |
-| Firewall | UFW (deny in / allow out) + GUFW gui |
-| Thermals | auto-cpufreq (powersave, turbo never) |
-| Video | mesa + intel-media-driver + VAAPI (mpv hwdec, Shotcut h264_vaapi) |
-| Network | NetworkManager + wifi powersave OFF + Cloudflare/Google DNS |
-| AUR helper | yay |
-| CLI agent | OpenCode |
+|------|--------|
+| **Desktop** | COSMIC (`cosmic` group) + `cosmic-greeter` |
+| **Portal** | `xdg-desktop-portal` + `xdg-desktop-portal-cosmic` |
+| **Files / Editor / Terminal** | `cosmic-files` / `cosmic-edit` / `cosmic-term` (via group) |
+| **Alternate Terminals** | Alacritty + Kitty (Shift+C/V, 160×45, font 12) |
+| **Browser** | Google Chrome (AUR) + Gemini flags + system titlebar |
+| **Screenshot** | `cosmic-screenshot` (via group) |
+| **System Monitor** | `btop` (TUI) |
+| **Archive** | `file-roller` |
+| **Image Viewer** | `gThumb` |
+| **File Manager Backends** | `gvfs`, `gvfs-mtp`, `tumbler`, `ffmpegthumbnailer` |
+| **GTK Theme / Icons** | `nwg-look` + dark + Papirus (Adwaita fallback) |
+| **Secrets / Polkit** | `gnome-keyring` + `libsecret` + `polkit-gnome` |
+| **Audio** | PipeWire + ALSA 100% + Auto-Mute OFF (permanent) |
+| **Firewall** | UFW (deny in / allow out) + GUFW GUI |
+| **Thermals** | `auto-cpufreq` (powersave, turbo never) |
+| **Video** | Mesa + `intel-media-driver` + VAAPI (`mpv` hwdec, Shotcut `h264_vaapi`) |
+| **Network** | NetworkManager + Wi-Fi powersave OFF + Cloudflare / Google DNS |
+| **AUR Helper** | `yay` |
+| **CLI Agent** | OpenCode |
 
-## Install (fresh machine)
-1. Install Arch base (archinstall, minimal profile) + create user `huzidua`.
-2. Boot, connect Wi-Fi.
-3. Run:
-   ```bash
-   curl -fsSL https://raw.githubusercontent.com/Dua1432/arch-minimal-cosmic/refs/heads/main/arch-minimal-cosmic.sh -o setup.sh && sudo bash setup.sh
+---
+
+## 🚀 Installation
+
+### Prerequisites
+
+1. Install Arch Linux base using `archinstall` — choose **Minimal (No DE)** profile.
+2. Create user `huzidua` (or edit the script for your username).
+3. Boot, connect to Wi-Fi.
+
+### One-Command Setup
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Dua1432/arch-minimal-cosmic/refs/heads/main/arch-minimal-cosmic.sh -o setup.sh && sudo bash setup.sh
 
 
-4. Script reboots into cosmic-greeter → COSMIC.
-   
-Post-install
-. Log in via cosmic-greeter; COSMIC session starts.
-. Chrome: Gemini side panel + native titlebar already configured.
-. Audio: 100% + Auto-Mute disabled persists across reboots.
-. Shotcut: use h264_vaapi (hardware encode) for cool, fast renders.
-. Thermals: auto-cpufreq --stats to verify (~40°C idle, fan 0 RPM).
+The script will:
 
+. Update the system
+. Install COSMIC + all utilities
+. Configure thermals, audio, firewall, DNS, swap, Chrome, terminals
+. Reboot automatically into cosmic-greeter
 
-Notes
-. No KDE / SDDM / Breeze anywhere; greeter is cosmic-greeter.
+Post-Install
+
+1. Log in via cosmic-greeter → COSMIC session starts.
+2. Chrome: Gemini side panel + native titlebar already configured.
+3. Audio: 100% volume + Auto-Mute disabled — persists across reboots.
+4. Shotcut: Use h264_vaapi (hardware encode) for cool, fast renders.
+5. Thermals: Verify with auto-cpufreq --stats (expect ~40 °C idle, fan 0 RPM).
+
+📝 Notes
+
+. No KDE / SDDM / Breeze anywhere — greeter is cosmic-greeter.
 . Secrets use gnome-keyring (auto-unlocks via PAM at login).
-. polkit-gnome provides GUI auth prompts (gufw etc.).
-. GUI monitor (gnome-system-monitor) is optional; remove it and keep btop
-. for an even lighter, terminal-only setup.
+. polkit-gnome provides GUI auth prompts (GUFW, etc.).
 . Icons default to Papirus; switch to Adwaita in nwg-look if preferred.
-. Swap is filesystem-aware (ext4 fallocate / btrfs mkswapfile), idempotent.
+. Swap is filesystem-aware (ext4 fallocate / btrfs mkswapfile) and idempotent.
+. turbo = never in auto-cpufreq.conf — intentional choice for cool, quiet operation. Accept slightly longer render times in exchange for silence and thermals.
 
 
-License
+📄 License
+
 Personal setup script — use / adapt freely.
