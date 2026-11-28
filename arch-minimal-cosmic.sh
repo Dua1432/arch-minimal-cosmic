@@ -122,9 +122,9 @@ fi
 # 9. Media codecs + latest Python (for TTS) + Telegram
 sudo pacman -S --needed --noconfirm python python-pip ffmpeg gst-plugins-bad gst-plugins-ugly gst-libav mpv telegram-desktop
 
-# 9.5 COSMIC utilities: screenshot, system monitor, archive, image viewer
+# 9.5 COSMIC utilities: screenshot, system monitor, archive, image viewer + file manager backends
 #    (display settings are built into cosmic-settings; no kscreen needed)
-sudo pacman -S --needed --noconfirm cosmic-screenshot btop gnome-system-monitor file-roller gthumb
+sudo pacman -S --needed --noconfirm cosmic-screenshot btop gnome-system-monitor file-roller gthumb gvfs gvfs-mtp tumbler ffmpegthumbnailer
 
 # 9.6 Audio: auto 100% volume + Auto-Mute OFF + permanent save (no manual alsamixer)
 sudo pacman -S --needed --noconfirm alsa-utils sof-firmware alsa-firmware
