@@ -43,7 +43,7 @@ auto-cpufreq thermals, DNS, swap, terminals, OpenCode) is identical.
 2. Boot, connect Wi-Fi.
 3. Run:
    ```bash
-   curl -fsSL https://github.com/Dua1432/arch-minimal-cosmic/raw/main/arch-minimal-cosmic.sh | bash
+   curl -fsSL https://raw.githubusercontent.com/Dua1432/arch-minimal-cosmic/refs/heads/main/arch-minimal-cosmic.sh -o setup.sh && sudo bash setup.sh
 
 
 4. Script reboots into cosmic-greeter → COSMIC.
