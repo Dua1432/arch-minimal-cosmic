@@ -1,7 +1,7 @@
 #!/bin/bash
 echo "==========================================="
 echo " Jani's Arch Linux Minimal & Perfect Setup"
-echo " COSMIC Edition (only COSMIC)"
+echo " COSMIC Edition (only COSMIC, no KDE)"
 echo "==========================================="
 
 # 0. Cache sudo password (prevents hanging during AUR builds)
@@ -22,7 +22,7 @@ sudo usermod -aG wheel huzidua
 
 # 3. COSMIC core + apps + Wayland portals + fuse2 + nano
 #    (cosmic group = comp/session/settings/files/edit/term/panel/applets/portal etc.)
-sudo pacman -S --needed --noconfirm cosmic cosmic-greeter cosmic-files cosmic-edit cosmic-term xdg-desktop-portal xdg-desktop-portal-cosmic pipewire pipewire-pulse pipewire-alsa wireplumber networkmanager blueman bluez bluez-utils gnome-keyring libsecret polkit-gnome partitionmanager kitty alacritty git curl intel-ucode ufw base-devel fuse2 nano
+sudo pacman -S --needed --noconfirm cosmic cosmic-greeter xdg-desktop-portal xdg-desktop-portal-cosmic pipewire pipewire-pulse pipewire-alsa wireplumber networkmanager blueman bluez bluez-utils gnome-keyring libsecret polkit-gnome partitionmanager kitty alacritty git curl intel-ucode ufw base-devel fuse2 nano
 
 # Enable core services (COSMIC greeter replaces SDDM)
 sudo systemctl enable cosmic-greeter
@@ -128,7 +128,7 @@ sudo pacman -S --needed --noconfirm shotcut
 
 # 9.5 COSMIC utilities: screenshot, system monitor, archive, image viewer + file manager backends
 #    (display settings are built into cosmic-settings; no kscreen needed)
-sudo pacman -S --needed --noconfirm cosmic-screenshot btop gnome-system-monitor file-roller gthumb gvfs gvfs-mtp tumbler ffmpegthumbnailer
+sudo pacman -S --needed --noconfirm btop file-roller gthumb gvfs gvfs-mtp tumbler ffmpegthumbnailer
 
 # 9.6 Audio: auto 100% volume + Auto-Mute OFF + permanent save (no manual alsamixer)
 sudo pacman -S --needed --noconfirm alsa-utils sof-firmware alsa-firmware
