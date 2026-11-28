@@ -44,3 +44,27 @@ auto-cpufreq thermals, DNS, swap, terminals, OpenCode) is identical.
 3. Run:
    ```bash
    curl -fsSL https://github.com/Dua1432/arch-minimal-cosmic/raw/main/arch-minimal-cosmic.sh | bash
+
+
+4. Script reboots into cosmic-greeter → COSMIC.
+   
+Post-install
+. Log in via cosmic-greeter; COSMIC session starts.
+. Chrome: Gemini side panel + native titlebar already configured.
+. Audio: 100% + Auto-Mute disabled persists across reboots.
+. Shotcut: use h264_vaapi (hardware encode) for cool, fast renders.
+. Thermals: auto-cpufreq --stats to verify (~40°C idle, fan 0 RPM).
+
+
+Notes
+. No KDE / SDDM / Breeze anywhere; greeter is cosmic-greeter.
+. Secrets use gnome-keyring (auto-unlocks via PAM at login).
+. polkit-gnome provides GUI auth prompts (gufw etc.).
+. GUI monitor (gnome-system-monitor) is optional; remove it and keep btop
+. for an even lighter, terminal-only setup.
+. Icons default to Papirus; switch to Adwaita in nwg-look if preferred.
+. Swap is filesystem-aware (ext4 fallocate / btrfs mkswapfile), idempotent.
+
+
+License
+Personal setup script — use / adapt freely.
