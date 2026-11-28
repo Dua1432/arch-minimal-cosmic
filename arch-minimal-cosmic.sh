@@ -6,9 +6,10 @@ echo "==========================================="
 
 # 0. Cache sudo password (prevents hanging during AUR builds)
 sudo -v
+# Keep sudo alive in the background until the script exits
 while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 
-# 0.1 Ensure the wheel group has sudo rights
+# 0.1 Ensure the wheel group has sudo rights (safe drop-in, syntax-validated)
 echo '%wheel ALL=(ALL:ALL) ALL' | sudo tee /etc/sudoers.d/10-wheel >/dev/null
 sudo chmod 440 /etc/sudoers.d/10-wheel
 sudo visudo -c
@@ -20,12 +21,14 @@ sudo pacman -Syu --noconfirm
 sudo usermod -aG wheel huzidua
 
 # 3. COSMIC core + apps + Wayland portals + fuse2 + nano
+#    (cosmic group = comp/session/settings/files/edit/term/panel/applets/portal etc.)
 sudo pacman -S --needed --noconfirm cosmic cosmic-greeter cosmic-files cosmic-edit cosmic-term xdg-desktop-portal xdg-desktop-portal-cosmic pipewire pipewire-pulse pipewire-alsa wireplumber networkmanager blueman bluez bluez-utils gnome-keyring libsecret polkit-gnome partitionmanager kitty alacritty git curl intel-ucode ufw base-devel fuse2 nano
 
-sudo systemctl enable cosmic-greeder
+# Enable core services (COSMIC greeter replaces SDDM)
+sudo systemctl enable cosmic-greeter
 sudo systemctl enable --now NetworkManager bluetooth
 
-# 3.5 Disable power-profiles-daemon BEFORE auto-cpufreq
+# 3.5 Disable power-profiles-daemon BEFORE auto-cpufreq (they conflict)
 sudo systemctl stop power-profiles-daemon 2>/dev/null || true
 sudo systemctl mask power-profiles-daemon 2>/dev/null || true
 
@@ -44,10 +47,13 @@ makepkg -si --noconfirm
 cd ..
 rm -rf yay-bin
 
+# CPU temperature / power management
 yay -S --needed --noconfirm auto-cpufreq
+# Google Chrome (official stable, from AUR)
 yay -S --needed --noconfirm google-chrome
 
-# 5.5 Auto-configure Chrome desktop entry
+# 5.5 Auto-configure Chrome desktop entry (Gemini + minimize/maximize buttons)
+# Copy the system entry to the user dir, then inject flags into EVERY Exec line.
 mkdir -p /home/huzidua/.local/share/applications
 cp /usr/share/applications/google-chrome.desktop /home/huzidua/.local/share/applications/
 sed -i 's|^Exec=/usr/bin/google-chrome-stable |Exec=/usr/bin/google-chrome-stable --enable-features=Glic,GlicSidePanel,GeminiInChrome --ozone-platform-hint=auto |' /home/huzidua/.local/share/applications/google-chrome.desktop
@@ -68,7 +74,7 @@ sudo systemctl enable --now auto-cpufreq
 sudo sed -i 's/^#\?AutoEnable=.*/AutoEnable=true/' /etc/bluetooth/main.conf
 sudo systemctl restart bluetooth
 
-# 7. Alacritty config
+# 7. Alacritty config (preferred terminal for TTS / OpenCode)
 mkdir -p /home/huzidua/.config/alacritty
 cat << 'EOF' > /home/huzidua/.config/alacritty/alacritty.toml
 [[keyboard.bindings]]
@@ -86,7 +92,7 @@ dimensions = { columns = 160, lines = 45 }
 EOF
 sudo chown -R huzidua:huzidua /home/huzidua/.config/alacritty
 
-# 7.5 Kitty config
+# 7.5 Kitty config (same size, font and Shift+C/V shortcuts as Alacritty)
 mkdir -p /home/huzidua/.config/kitty
 cat << 'EOF' > /home/huzidua/.config/kitty/kitty.conf
 font_size 12.0
@@ -97,10 +103,10 @@ map shift+v paste_from_clipboard
 EOF
 sudo chown -R huzidua:huzidua /home/huzidua/.config/kitty
 
-# 8. Intel graphics drivers + hardware acceleration
+# 8. Intel graphics drivers + hardware acceleration (archinstall-style)
 sudo pacman -S --needed --noconfirm mesa vulkan-intel intel-media-driver libva-intel-driver libva-utils
 
-# 8.5 MPV: enable hardware decoding
+# 8.5 MPV: enable hardware decoding (use GPU, not CPU)
 mkdir -p /home/huzidua/.config/mpv
 cat << 'EOF' > /home/huzidua/.config/mpv/mpv.conf
 hwdec=auto
@@ -108,19 +114,21 @@ vo=gpu
 EOF
 sudo chown -R huzidua:huzidua /home/huzidua/.config/mpv
 
-# 8.6 Make sure CPU microcode actually loads
+# 8.6 Make sure CPU microcode actually loads (GRUB systems only)
 if [ -d /boot/grub ]; then
     sudo grub-mkconfig -o /boot/grub/grub.cfg
 fi
 
-# 9. Media codecs + latest Python + Telegram
+# 9. Media codecs + latest Python (for TTS) + Telegram
 sudo pacman -S --needed --noconfirm python python-pip ffmpeg gst-plugins-bad gst-plugins-ugly gst-libav mpv telegram-desktop
 
-# 9.5 COSMIC utilities
+# 9.5 COSMIC utilities: screenshot, system monitor, archive, image viewer
+#    (display settings are built into cosmic-settings; no kscreen needed)
 sudo pacman -S --needed --noconfirm cosmic-screenshot btop gnome-system-monitor file-roller gthumb
 
-# 9.6 Audio: auto 100% volume + Auto-Mute OFF
+# 9.6 Audio: auto 100% volume + Auto-Mute OFF + permanent save (no manual alsamixer)
 sudo pacman -S --needed --noconfirm alsa-utils sof-firmware alsa-firmware
+# Loop every sound card so the correct analog device is always configured
 for card in /proc/asound/card[0-9]*; do
     idx=${card##*card}
     for ctrl in Master Headphone Speaker PCM Front; do
@@ -131,7 +139,7 @@ done
 sudo alsactl store
 sudo systemctl enable alsa-restore.service 2>/dev/null || true
 
-# 9.7 GTK dark theme + icons
+# 9.7 GTK dark theme + icons (DE-agnostic; replaces kde-gtk-config/breeze-gtk)
 sudo pacman -S --needed --noconfirm nwg-look adwaita-icon-theme papirus-icon-theme gsettings-desktop-schemas
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface icon-theme 'Papirus' 2>/dev/null || true
@@ -156,7 +164,7 @@ PY
 # 9.9 OpenCode CLI
 curl -fsSL https://opencode.ai/v2/install | bash
 
-# 10. Wi-Fi power-save OFF + automatic DNS
+# 10. Wi-Fi power-save OFF + automatic DNS (Cloudflare + Google, IPv4 & IPv6)
 sudo mkdir -p /etc/NetworkManager/conf.d/
 echo -e "[connection]\nwifi.powersave = 2" | sudo tee /etc/NetworkManager/conf.d/disable-wifi-powersave.conf
 nmcli -t -f NAME,TYPE connection show | grep -E ':(802-11-wireless|802-3-ethernet)$' | cut -d: -f1 | while IFS= read -r conn; do
@@ -170,7 +178,7 @@ sudo systemctl restart NetworkManager
 sudo pacman -Sc --noconfirm
 sudo systemctl enable --now fstrim.timer
 
-# 12. Create 16GB swap file
+# 12. Create 16GB swap file (idempotent + filesystem-aware: ext4 / btrfs)
 if [ ! -f /swapfile ]; then
     ROOT_FS=$(findmnt -no FSTYPE /)
     if [ "$ROOT_FS" = "btrfs" ]; then
