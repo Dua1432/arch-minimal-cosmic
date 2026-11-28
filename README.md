@@ -77,6 +77,10 @@ Same tuned base, same workflow, same scripts — **only the desktop environment 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Dua1432/arch-minimal-cosmic/refs/heads/main/arch-minimal-cosmic.sh -o setup.sh && bash setup.sh
 
+---
+
+> **⚠️ Important:** Run `bash setup.sh` (NOT `sudo bash setup.sh`). The script uses `sudo` internally where needed. Running it as root will break `makepkg` (yay install) and user-level configs.
+
 
 ---
 
