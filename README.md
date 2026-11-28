@@ -78,6 +78,8 @@ Same tuned base, same workflow, same scripts — **only the desktop environment 
 curl -fsSL https://raw.githubusercontent.com/Dua1432/arch-minimal-cosmic/refs/heads/main/arch-minimal-cosmic.sh -o setup.sh && sudo bash setup.sh
 
 
+---
+
 The script will:
 
 . Update the system
