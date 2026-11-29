@@ -81,17 +81,25 @@ curl -fsSL https://raw.githubusercontent.com/Dua1432/arch-minimal-cosmic/refs/he
 
 > **⚠️ Important:** Run `bash setup.sh` (NOT `sudo bash setup.sh`). The script uses `sudo` internally where needed. Running it as root will break `makepkg` (yay install) and user-level configs.
 
-
 ---
 
-The script will:
+## 📝 The script will:
 
 . Update the system
 . Install COSMIC + all utilities
 . Configure thermals, audio, firewall, DNS, swap, Chrome, terminals
 . Reboot automatically into cosmic-greeter
 
-Post-Install
+---
+
+## 📝 Customization Notes
+* **Username:** The script targets the user `huzidua` for group permissions and config paths (`~/.config/`). If you use a different username, replace `huzidua` in `setup.sh` before running.
+* **Terminal Copy/Paste Shortcuts:** Both **Alacritty** (`~/.config/alacritty/alacritty.toml`) and **Kitty** (`~/.config/kitty/kitty.conf`) are configured to use `Shift + C` for Copy and `Shift + V` for Paste. If you prefer standard `Ctrl + Shift + C/V` shortcuts, simply edit those two config files after installation.
+* **CPU Turbo:** `auto-cpufreq` sets `turbo = never` on both battery and charger to keep temperatures low. You can change `turbo = auto` under `[charger]` in `/etc/auto-cpufreq.conf` if you want maximum boost clocks while plugged in.
+
+---
+
+## 📝 Post-Install
 
 1. Log in via cosmic-greeter → COSMIC session starts.
 2. Chrome: Gemini side panel + native titlebar already configured.
@@ -99,7 +107,9 @@ Post-Install
 4. Shotcut: Use h264_vaapi (hardware encode) for cool, fast renders.
 5. Thermals: Verify with auto-cpufreq --stats (expect ~40 °C idle, fan 0 RPM).
 
-📝 Notes
+---
+
+## 📝 Notes
 
 . No KDE / SDDM / Breeze anywhere — greeter is cosmic-greeter.
 . Secrets use gnome-keyring (auto-unlocks via PAM at login).
