@@ -1,7 +1,7 @@
 #!/bin/bash
 echo "==========================================="
 echo " Jani's Arch Linux Minimal & Perfect Setup"
-echo " COSMIC Edition (only COSMIC, no KDE)"
+echo " COSMIC Edition ( FULL COSMIC )"
 echo "==========================================="
 
 # 0. Cache sudo password (prevents hanging during AUR builds)
@@ -20,9 +20,14 @@ sudo pacman -Syu --noconfirm
 # 2. Add user to the wheel group
 sudo usermod -aG wheel huzidua
 
-# 3. COSMIC core + apps + Wayland portals + fuse2 + nano
-#    (cosmic group = comp/session/settings/files/edit/term/panel/applets/portal etc.)
-sudo pacman -S --needed --noconfirm cosmic cosmic-greeter xdg-desktop-portal xdg-desktop-portal-cosmic pipewire pipewire-pulse pipewire-alsa wireplumber networkmanager blueman bluez bluez-utils gnome-keyring libsecret polkit-gnome partitionmanager kitty alacritty git curl intel-ucode ufw base-devel fuse2 nano
+# 3. FULL COSMIC desktop + Wayland portals + fuse2 + nano
+#    cosmic group = all 30 components: comp, session, settings, files, terminal,
+#    text-editor, monitor, viewer, player, store, panel, applets, app-library,
+#    launcher, notifications, osd, osk, randr, screenshot, workspaces, idle, bg,
+#    wallpapers, theme-bundles, sound-theme, initial-setup, greeter, popsicle, portal
+#    dconf = persists GTK/gsettings themes; noto-fonts-emoji = emoji coverage;
+#    xdg-desktop-portal-gtk = fallback portal for GTK apps
+sudo pacman -S --needed --noconfirm cosmic cosmic-greeter xdg-desktop-portal xdg-desktop-portal-cosmic xdg-desktop-portal-gtk dconf noto-fonts-emoji pipewire pipewire-pulse pipewire-alsa wireplumber networkmanager blueman bluez bluez-utils gnome-keyring libsecret polkit-gnome partitionmanager kitty alacritty git curl intel-ucode ufw base-devel fuse2 nano
 
 # Enable core services (COSMIC greeter replaces SDDM)
 sudo systemctl enable cosmic-greeter
@@ -123,11 +128,10 @@ fi
 # 9. Media codecs + latest Python (for TTS) + Telegram
 sudo pacman -S --needed --noconfirm python python-pip ffmpeg gst-plugins-bad gst-plugins-ugly gst-libav telegram-desktop
 
-# 9.4 Shotcut + Audacity 3.7.9 (Macros support): VA-API drivers already installed in Step 8
+# 9.4 Shotcut + Audacity (VA-API drivers already installed in Step 8)
 sudo pacman -S --needed --noconfirm shotcut audacity
 
-# 9.5 COSMIC utilities: screenshot, system monitor, archive, image viewer + file manager backends
-#    (display settings are built into cosmic-settings; no kscreen needed)
+# 9.5 Extra utilities + file manager backends (cosmic-monitor/viewer come from the group)
 sudo pacman -S --needed --noconfirm btop file-roller gthumb gvfs gvfs-mtp tumbler ffmpegthumbnailer
 
 # 9.6 Audio: auto 100% volume + Auto-Mute OFF + permanent save (no manual alsamixer)
@@ -143,10 +147,10 @@ done
 sudo alsactl store
 sudo systemctl enable alsa-restore.service 2>/dev/null || true
 
-# 9.7 GTK dark theme + icons (DE-agnostic; replaces kde-gtk-config/breeze-gtk)
+# 9.7 GTK dark theme + icons (DE-agnostic; dconf from Step 3 makes these persist)
 sudo pacman -S --needed --noconfirm nwg-look adwaita-icon-theme papirus-icon-theme gsettings-desktop-schemas
-gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
-gsettings set org.gnome.desktop.interface icon-theme 'Papirus' 2>/dev/null || true
+dbus-run-session gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
+dbus-run-session gsettings set org.gnome.desktop.interface icon-theme 'Papirus' 2>/dev/null || true
 
 # 9.8 Chrome system titlebar
 pkill -TERM -f '^/opt/google/chrome/chrome --' 2>/dev/null || true
